@@ -38,18 +38,32 @@ if (location.hostname === 'h4rz.github.io') {
 </header>
 <main>
 <section id="work">
-<h2>Work</h2>
+<div class="work-heading">
+  <h2>My work at Copart</h2>
+  <p class="role">Software Engineer II · Dallas, TX <span>2022 – present</span></p>
+</div>
 <div>
-<h3>Copart <small>2022 – present</small></h3>
-<p class="role">Software Engineer II · Dallas, TX</p>
-<p>I built My Lane so buyers can follow lots across 40 live auctions on one screen. I brought the frame rate from <b>6 to 56 fps</b> and cut switching time from 2.5 seconds to 0.65 seconds.</p>
-<p>I also built Autopilot. A teammate labels a Jira ticket and a coding agent on a Mac mini writes the fix, runs tests and opens a pull request with video proof. Of the 37 tickets it solved, <b>86% needed no human help.</b></p>
-<details><summary>Earlier work</summary>
-<h3>Unifynd <small>2019 – 2021</small></h3>
-<p>I replaced a paid scanning SDK with OpenCV edge detection, cutting development costs by 85%. Our Android app, Phoenix Nhance, reached 100,000 downloads.</p>
-<h3>Accenture <small>2018 – 2019</small></h3>
-<p>I automated incident tracking and built a monitoring dashboard that helped cut resolution time by 30%.</p>
+<p>I build mobile auction experiences and AI tools for developers. I’ve led and mentored six engineers across the US and India.</p>
+
+<details class="story" open>
+  <summary>Building an autonomous coding agent</summary>
+  <p>I was already using AI to fix bugs. I built Autopilot so a teammate could start the whole process with one Jira label.</p>
+  <p>Claude Code writes the fix and runs tests on shared Mac minis. The hardest part was navigating the app reliably across devices. I used <code>agent-device</code> to drive the app and record the fix in action for reviewers.</p>
+  <p>Autopilot solved 37 tickets, <b>86% without human help.</b> The median time to a pull request was <b>48 minutes.</b></p>
 </details>
+<details class="story">
+  <summary>Taking My Lane from 6 to 56 fps</summary>
+  <p>I built My Lane so buyers could follow vehicles across 40 live auctions without switching tabs. It sorts watched and pre-bid vehicles by estimated auction time.</p>
+  <p>I batched incoming messages into one MobX update per frame and stopped background auctions from triggering unnecessary redraws.</p>
+  <p>During live auctions, the average JavaScript frame rate rose <b>from about 6 to 56 fps.</b> I measured it with a monitor I built that sent five-second averages to Sentry.</p>
+</details>
+<details class="story">
+  <summary>Building an Android SDK for total-loss assessments</summary>
+  <p>I built an Android SDK for insurance adjusters and integrated it into Copart Seller Mobile.</p>
+  <p>The SDK decodes the VIN an insurance adjuster enters and guides them through four photos with camera overlays. It compresses and uploads the images, then displays the server’s AI assessment, damage scores and confidence level.</p>
+  <p>The SDK reached an <b>internal pilot</b> before Copart paused the wider rollout.</p>
+</details>
+<a class="experience" href="resume.pdf">Earlier experience in my résumé ↗</a>
 </div>
 </section>
 <section id="code">

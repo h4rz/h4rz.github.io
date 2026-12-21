@@ -23,10 +23,23 @@ h2{font-size:36px;letter-spacing:-.055em;line-height:1.1}
 h3{font-size:25px;letter-spacing:-.035em;justify-content:space-between;line-height:1.4}
 small{font-size:14px;color:#bdbacf;letter-spacing:0;font-weight:450}
 main p{color:#d0cedc;margin-top:14px;max-width:66ch}
-.role,summary{color:var(--peach);font-size:16px;margin-top:3px}
+.work-heading h2{text-wrap:balance}
+.work-heading+div>p:first-child{margin-top:0}
+.role span{display:block;color:#bdbacf;font-size:14px}
+.role,summary{color:var(--peach);font-size:16px;margin-top:8px}
 b{color:#fff5e5}
 summary{cursor:pointer}
-details,details h3,.repo+.repo{margin-top:26px}
+.repo+.repo,.story:first-of-type{margin-top:26px}
+.story{border-top:1px solid var(--line)}
+.story summary{text-wrap:balance;display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0;padding:19px 0;color:inherit;font-size:clamp(18px,2vw,21px);font-weight:600;letter-spacing:-.025em;line-height:1.35;list-style:none}
+.story summary::-webkit-details-marker{display:none}
+.story summary::after{content:"+";color:var(--peach);font:24px/1 monospace}
+.story[open] summary::after{content:"−"}
+.story summary:hover{color:var(--peach);text-decoration:none}
+.story summary+p{margin-top:0}
+.story p:last-child{margin-bottom:24px}
+.story code{font-size:.9em}
+.experience{display:block;border-top:1px solid var(--line);padding-top:20px;color:var(--peach);font-size:16px}
 .repo{display:block}
 .repo p{margin-top:5px}
 .repo:hover{text-decoration:none;color:var(--peach)}
@@ -34,7 +47,13 @@ details,details h3,.repo+.repo{margin-top:26px}
 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px}
 article p{margin-top:6px}
 footer{justify-content:space-between;padding:38px 0;font-size:15px}
+@media(min-width:901px){
+.work-heading{padding-right:28px}
+}
 @media(max-width:900px){
+#work{gap:16px}
+.role span{display:inline-block}
+.role span::before{content:"· "}
 section{grid-template-columns:1fr;gap:30px;padding:42px 0}
 .intro p{max-width:400px}
 }
@@ -53,6 +72,7 @@ h3{font-size:22px}
 .games{grid-template-columns:1fr;gap:34px}
 footer,small{font-size:13px}
 }
+@media(max-width:380px){.role span{display:block}.role span::before{content:none}}
 @media(max-width:370px){nav,.links{gap:11px;font-size:13px}.intro{margin-top:40px}}
 article{position:relative}article a::after{content:"";position:absolute;inset:0}article:hover h3{color:var(--peach)}
 
