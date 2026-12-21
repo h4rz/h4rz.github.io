@@ -7,6 +7,18 @@
 <meta name="description" content="Harsh Rajgor builds mobile auction software at Copart, open-source tools for mobile developers, and browser games.">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<script>
+const systemDark = matchMedia('(prefers-color-scheme: dark)')
+let preferredTheme
+try { preferredTheme = localStorage.getItem('theme') } catch {}
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme
+  const icon = theme === 'light' ? 'favicon-day' : 'favicon'
+  document.querySelector('link[rel="icon"][sizes="16x16 32x32"]').href = icon + '.ico'
+  document.querySelector('link[rel="icon"][type="image/svg+xml"]').href = icon + '.svg'
+}
+setTheme(preferredTheme || (systemDark.matches ? 'dark' : 'light'))
+</script>
 <link rel="stylesheet" href="style.css">
 <script defer src="landscape.js"></script>
 <script defer src="contributions.js"></script>
@@ -29,6 +41,12 @@ if (location.hostname === 'h4rz.github.io') {
 <a class="brand" href="#home" id="home"><svg width="32" height="28" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true"><path d="M2 3h2V1h2v2h4V1h2v2h2v2h2v6h-2V9h-2v2H4V9H2v2H0V5h2zm2 2v2h2V5zm6 0v2h2V5zM2 11h2v2H2zm10 0h2v2h-2z" fill-rule="evenodd"/></svg>h4rz</a>
 <a href="#work">Work</a><a href="#code">Code</a><a href="#games">Games</a>
 <a href="resume.pdf">Résumé ↗</a>
+<button id="theme" type="button" aria-label="Dark mode" hidden>
+  <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true">
+    <path class="moon" d="M6 1h3v2H7v5h2v1h2v1h3V8h1v3h-1v2h-2v1h-2v1H5v-1H3v-2H2v-2H1V6h1V4h2V2h2zM12 1h1v2h2v1h-2v2h-1V4h-2V3h2z"/>
+    <path class="sun" d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z"/>
+  </svg>
+</button>
 </nav>
 <div class="intro">
 <h1>Harsh Rajgor</h1>

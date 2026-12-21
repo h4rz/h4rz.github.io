@@ -1,8 +1,14 @@
 *{box-sizing:border-box}
-:root{--ink:#18172f;--peach:#ffb58f;--line:#393850}
-body{margin:0;background:var(--ink);color:#fff5e5;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+:root{--ink:#18172f;--accent:#ffb58f;--line:#393850;--paper:var(--ink);--heading:#fff5e5;--body:#d0cedc;--muted:#bdbacf;--sky:#ffe4be;color-scheme:dark}
+:root[data-theme="light"]{--paper:#fffaf1;--heading:var(--ink);--body:#363e50;--muted:#586274;--accent:#006960;--line:#d9dcd5;--sky:#bde8ff;color-scheme:light}
+#theme{background:none;color:inherit;border:0;padding:7px;border-radius:50%;cursor:pointer;margin:-7px}
+#theme:hover{background:#fff6}
+#theme:focus-visible{outline-offset:0}
+#theme svg{display:block;shape-rendering:crispEdges}
+[data-theme="light"] .sun,[data-theme="dark"] .moon{display:none}
+body{margin:0;background:var(--paper);color:var(--heading);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 nav,.intro,main,footer{width:min(1080px,86%);margin:auto}
-header{position:relative;isolation:isolate;background:#ffe4be;color:var(--ink);height:clamp(630px,48vw,760px)}
+header{position:relative;isolation:isolate;background:var(--sky);color:var(--ink);height:clamp(630px,48vw,760px)}
 canvas{position:absolute;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
 a{color:inherit;text-decoration:none}
 a:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
@@ -21,28 +27,28 @@ h1{font-size:clamp(66px,7.3vw,108px);line-height:1;letter-spacing:-.062em;font-w
 section{display:grid;grid-template-columns:30% 1fr;padding:68px 0;border-bottom:1px solid var(--line)}
 h2{font-size:36px;letter-spacing:-.055em;line-height:1.1}
 h3{font-size:25px;letter-spacing:-.035em;justify-content:space-between;line-height:1.4}
-small{font-size:14px;color:#bdbacf;letter-spacing:0;font-weight:450}
-main p{color:#d0cedc;margin-top:14px;max-width:66ch}
+small{font-size:14px;color:var(--muted);letter-spacing:0;font-weight:450}
+main p{color:var(--body);margin-top:14px;max-width:66ch}
 .work-heading h2{text-wrap:balance}
 .work-heading+div>p:first-child{margin-top:0}
-.role span{display:block;color:#bdbacf;font-size:14px}
-.role,summary{color:var(--peach);font-size:16px;margin-top:8px}
-b{color:#fff5e5}
+.role span{display:block;color:var(--muted);font-size:14px}
+.role,summary{color:var(--accent);font-size:16px;margin-top:8px}
+b{color:var(--heading)}
 summary{cursor:pointer}
 .repo+.repo,.story:first-of-type{margin-top:26px}
 .story{border-top:1px solid var(--line)}
 .story summary{text-wrap:balance;display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0;padding:19px 0;color:inherit;font-size:clamp(18px,2vw,21px);font-weight:600;letter-spacing:-.025em;line-height:1.35;list-style:none}
 .story summary::-webkit-details-marker{display:none}
-.story summary::after{content:"+";color:var(--peach);font:24px/1 monospace}
+.story summary::after{content:"+";color:var(--accent);font:24px/1 monospace}
 .story[open] summary::after{content:"−"}
-.story summary:hover{color:var(--peach);text-decoration:none}
+.story summary:hover{color:var(--accent);text-decoration:none}
 .story summary+p{margin-top:0}
 .story p:last-child{margin-bottom:24px}
 .story code{font-size:.9em}
-.experience{display:block;border-top:1px solid var(--line);padding-top:20px;color:var(--peach);font-size:16px}
+.experience{display:block;border-top:1px solid var(--line);padding-top:20px;color:var(--accent);font-size:16px}
 .repo{display:block}
 .repo p{margin-top:5px}
-.repo:hover{text-decoration:none;color:var(--peach)}
+.repo:hover{text-decoration:none;color:var(--accent)}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px}
 article p{margin-top:6px}
@@ -73,16 +79,16 @@ h3{font-size:22px}
 footer,small{font-size:13px}
 }
 @media(max-width:380px){.role span{display:block}.role span::before{content:none}}
-@media(max-width:370px){nav,.links{gap:11px;font-size:13px}.intro{margin-top:40px}}
-article{position:relative}article a::after{content:"";position:absolute;inset:0}article:hover h3{color:var(--peach)}
+@media(max-width:370px){nav,.links{gap:9px;font-size:13px}nav .brand svg{width:24px}nav #theme{margin-left:-3px}.intro{margin-top:40px}}
+article{position:relative}article a::after{content:"";position:absolute;inset:0}article:hover h3{color:var(--accent)}
 
 #contributions>div{min-width:0}
 #repositories details{margin:0;border-bottom:1px solid var(--line)}
 #repositories summary{display:flex;align-items:center;gap:14px;margin:0;padding:16px 0;color:inherit;list-style:none}
 #repositories summary::-webkit-details-marker{display:none}
 #repositories details:first-child summary{padding-top:0}
-#repositories summary:hover,#repositories details[open] summary{color:var(--peach);text-decoration:none}
-#repositories summary::after{content:"";width:7px;height:7px;border:solid var(--peach);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px;flex:none}
+#repositories summary:hover,#repositories details[open] summary{color:var(--accent);text-decoration:none}
+#repositories summary::after{content:"";width:7px;height:7px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px;flex:none}
 #repositories [open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
 #repositories img:not([hidden]){width:40px;height:40px;margin:0;flex:none;background:white;border-radius:10px}
 #repositories img[hidden]{display:none}
@@ -90,8 +96,8 @@ article{position:relative}article a::after{content:"";position:absolute;inset:0}
 #repositories span small{display:block;font-weight:400}
 #repositories summary>small{margin-left:auto;white-space:nowrap}
 #repositories a{display:flex;align-items:baseline;gap:12px;padding:6px 0 6px 54px;font-size:16px;overflow-wrap:anywhere}
-#repositories a:last-child{color:var(--peach);padding-bottom:18px;font-size:15px}
-#contributions button{font:inherit;font-size:16px;color:var(--peach);background:none;border:0;padding:0;margin-top:20px;cursor:pointer}
+#repositories a:last-child{color:var(--accent);padding-bottom:18px;font-size:15px}
+#contributions button{font:inherit;font-size:16px;color:var(--accent);background:none;border:0;padding:0;margin-top:20px;cursor:pointer}
 #contributions button:hover{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:540px){
 #repositories summary{gap:9px}

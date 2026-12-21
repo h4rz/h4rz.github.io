@@ -1,7 +1,27 @@
 // Draw on a low-resolution grid so the skyline stays crisp at every width.
 const canvas = document.querySelector('canvas')
 const ctx = canvas.getContext('2d')
+const themeButton = document.querySelector('#theme')
+function showTheme(theme) {
+  setTheme(theme)
+  themeButton.setAttribute('aria-pressed', theme === 'dark')
+  themeButton.title = theme === 'dark' ? 'Switch to daytime' : 'Switch to sunset'
+  paint()
+}
+themeButton.onclick = () => {
+  preferredTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+  showTheme(preferredTheme)
+  try { localStorage.setItem('theme', preferredTheme) } catch {}
+}
+systemDark.onchange = event => {
+  if (!preferredTheme) showTheme(event.matches ? 'dark' : 'light')
+}
+themeButton.hidden = false
+showTheme(document.documentElement.dataset.theme)
+
 function paint() {
+  const day = document.documentElement.dataset.theme === 'light'
+  const mountains = day ? ['#82c6bd','#4caa97','#247b72'] : ['#e47f81','#a05c85','#584371']
   const mobile = canvas.clientWidth <= 680
   const h = canvas.height = mobile ? 246 : 200
   const w = canvas.width = Math.round(canvas.clientWidth * h / canvas.clientHeight)
@@ -21,15 +41,30 @@ function paint() {
     }
   }
   const sky = ctx.createLinearGradient(0,0,0,horizon)
-  sky.addColorStop(0,'#fff1d5')
-  sky.addColorStop(.48,'#ffddb5')
-  sky.addColorStop(1,'#ff907b')
+  sky.addColorStop(0,day?'#86ceff':'#fff1d5')
+  sky.addColorStop(.48,day?'#baeaff':'#ffddb5')
+  sky.addColorStop(1,day?'#fff6ce':'#ff907b')
   rect(0,0,w,horizon,sky)
   const sy = horizon - (mobile ? 32 : 48)
-  disk(sun,sy,mobile ? 19 : 26,'#fff7cf')
+  disk(sun,sy,mobile ? 19 : 26,day?'#ffdf78':'#fff7cf')
+  if(day){
+    // Stepped banks of clouds above the distant ridges.
+    for(const [left,top,size] of [[.53,65,7],[.85,76,11],[.21,26,6],[.64,27,5],[-.03,40,8]]){
+      const x=w*left, y=horizon-(mobile?top*.58:top)
+      rect(x-size,y,size*7,2,'#f8fcff')
+      for(const [offset,height] of [[0,.5],[1,.9],[2,1.4],[3,1],[4,.6]]){
+        const r=Math.round(height*size)
+        for(let j=0;j<r;j+=2){
+          const dx=Math.round(Math.sqrt(r*r-j*j))
+          rect(x+offset*size-dx,y-j,2*dx,2,'#fffef5')
+        }
+      }
+      rect(x,y+2,size*4,2,'#d6edf2')
+    }
+  }
   for(let i=0;i<33;i++){
     const x=random()*w, y=horizon-12-random()*(x>w*.55&&!mobile?90:38)
-    const color=i%3?'#ffebc170':'#ff987c66'
+    const color=day?'#ffffff50':i%3?'#ffebc170':'#ff987c66'
     rect(x-15,y,random()*52+4,1,color)
     for(let j=0;j<5;j++)rect(x+random()*20,y-random()*3,random()*19+2,2,color)
   }
@@ -48,7 +83,7 @@ function paint() {
     }
   }
   for(let layer=0;layer<3;layer++){
-    const color=['#e47f81','#a05c85','#584371'][layer]
+    const color=mountains[layer]
     let noise=0
     for(let x=0;x<w;x++){
       noise=noise*.92+random()*2-1
@@ -60,22 +95,28 @@ function paint() {
       if(layer===2 && height>4 && random()<.45)pine(x,horizon-height+3,5+random()*9,color)
     }
   }
-  rect(0,horizon,w,54,'#ee8c89')
+  rect(0,horizon,w,54,day?'#47b9d4':'#ee8c89')
+  const ripples=day?['#2289b566','#befbff88']:['#b46a9066','#ffbd9766']
   for(let i=0;i<w*2;i++){
     const y=random()*54
-    rect(random()*w,horizon+y,random()*15+1,1,random()<.5?'#b46a9066':'#ffbd9766')
-    if(i%6===0)rect(sun+(random()-.5)*(22+y*.7)-5,horizon+y,random()*13+2,1,'#ffe7a9')
+    rect(random()*w,horizon+y,random()*15+1,1,ripples[random()<.5?0:1])
+    if(i%6===0)rect(sun+(random()-.5)*(22+y*.7)-5,horizon+y,random()*13+2,1,day?'#fffbd4':'#ffe7a9')
   }
   for(let x=0;x<w;x++){
     const distance=Math.abs(x-desk)
     const hill=Math.max(0,25-distance*.26,19-x*.22,32-(w-x)*.2)
     const y=h-3-hill+Math.sin(x*.13)*1.6
-    rect(x,y-random()*3,1,48,ink)
-    if(x<w*.07||x>w*.91)pine(x,y+6,(1-Math.min(x,w-x)/(w*.1))*(22+random()*62),ink)
-    if(random()<.12)rect(x,y-3,2,1,'#ffb37f')
+    const edge=y-random()*3
+    rect(x,edge,1,48,day?'#428352':ink)
+    if(day){
+      rect(x,edge,1,3,'#9ac956')
+      rect(x,edge+5+Math.sin(x*.19)*2,1,48,'#246252')
+    }
+    if(x<w*.07||x>w*.91)pine(x,y+6,(1-Math.min(x,w-x)/(w*.1))*(22+random()*62),day?'#175456':ink)
+    if(random()<.12)rect(x,y-3,2,1,day?'#fff195':'#ffb37f')
   }
   // A developer in a hoodie, sitting with a laptop on the ridge.
-  const palette={x:ink,p:'#493556',v:'#76517a',s:'#f89473',l:'#fff0b9'}
+  const palette=day?{x:ink,p:'#d6553a',v:'#ff9755',s:'#f89473',l:'#ecfaff'}:{x:ink,p:'#493556',v:'#76517a',s:'#f89473',l:'#fff0b9'}
   const sprite=[
     '                xxxxxxx',
     '              xxxxxxxxxxx',
