@@ -50,4 +50,4 @@ for group in groups.values():
     group["count"] = len(group["pulls"])
     group["pulls"] = group["pulls"][:3]
 repos = sorted(groups.values(), key=lambda repo: repo["pulls"][0]["mergedAt"], reverse=True)
-Path("redesign/contributions.json").write_text(json.dumps(repos, indent=2) + "\n")
+Path("contributions.json").write_text(json.dumps(repos, indent=2) + "\n")

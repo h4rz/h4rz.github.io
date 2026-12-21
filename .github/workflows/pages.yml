@@ -2,10 +2,6 @@ name: Publish portfolio
 on:
   push:
     branches: [main]
-    paths:
-      - 'redesign/**'
-      - '.github/update-contributions.py'
-      - '.github/workflows/pages.yml'
   schedule:
     - cron: '23 6 * * *'
   workflow_dispatch:
@@ -33,6 +29,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: redesign
+          path: .
       - id: deployment
         uses: actions/deploy-pages@v5
