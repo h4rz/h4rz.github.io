@@ -1,28 +1,29 @@
-<h3>:star: Inspirations</h3>
+# Harsh Rajgor
 
-<a href="https://github.com/stephane-monnot/react-vertical-timeline">React Vertical Timeline</a>  <br/>
+[My portfolio](https://h4rz.github.io/) covers my mobile engineering work, tools for AI agents, open-source contributions and [browser games](https://h4rz-games.github.io/).
 
-<a href="https://github.com/rcaferati/react-awesome-slider">React Awesome Slider</a>  <br/>
+## Preview locally
 
-<a href="https://github.com/markusenglund/react-switch">React Switch</a>  <br/>
+Run this from the repository root and open [localhost:8000](http://localhost:8000/).
 
-<a href="https://github.com/catalinmiron/react-typical">React Typical</a>  <br/>
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory redesign
+```
 
-<a href="https://iconify.design/icon-sets/?query=angular">Iconify Design</a>  <br/>
+The site uses static HTML, CSS and JavaScript. No npm install or build is needed. The older React implementation remains in `src/` and `public/`.
 
-<a href="https://www.w3docs.com/snippets/css/how-to-create-polaroid-image-with-css.html#">Polaroid effect</a>  <br/>
+## Update the site
 
-<a href="https://tholman.com/github-corners/">GitHub Ref Corner</a>
+- Edit [index.html](redesign/index.html) for work, projects and game links.
+- Replace [resume.pdf](redesign/resume.pdf) to update the résumé.
+- Edit [style.css](redesign/style.css) for layout and [landscape.js](redesign/landscape.js) for the pixel art.
 
-<a href="https://github.com/Dorota1997/react-frontend-dev-portfolio">Dorota1997's Template</a>
-  
+## Contributions
 
-<h3>:camera: Credits(images)</h3>
+[The refresh script](.github/update-contributions.py) groups merged public pull requests by repository, newest merge first. It skips my repositories, forks, archived projects and the exclusions listed in the script. Each entry links to up to three recent pull requests.
 
-[Netflix Logo](https://unsplash.com/photos/Bx5-8M-y0sI)
+The local preview uses [a saved snapshot](redesign/contributions.json). To refresh it, sign in to GitHub CLI and run `python3 .github/update-contributions.py` from the repository root.
 
-[Phoenix Nhance](https://play.google.com/store/apps/details?id=com.phoenix.nhance)
+## Publishing
 
-[Magnifying glass](https://unsplash.com/photos/afW1hht0NSs)
-
-[Favicon Icon](https://favicon.io/favicon-generator/)
+[Publish portfolio](.github/workflows/pages.yml) refreshes contributions and deploys only `redesign/` to GitHub Pages. It runs when site or workflow files change on `main`, daily at 06:23 UTC, or manually from GitHub Actions. The daily refresh updates the published site without creating commits.
