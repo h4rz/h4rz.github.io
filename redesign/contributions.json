@@ -1,0 +1,14 @@
+[
+  {
+    "name": "ardia-browser/ardia",
+    "avatar": "https://avatars.githubusercontent.com/u/355555179?s=80&v=4",
+    "pulls": [
+      {
+        "number": 11001,
+        "title": "Keep the auto-hide sidebar solid over the page on macOS",
+        "mergedAt": "2026-12-17T19:12:46Z"
+      }
+    ],
+    "count": 1
+  }
+]
