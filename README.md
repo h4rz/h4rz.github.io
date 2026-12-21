@@ -1,6 +1,6 @@
 # Harsh Rajgor
 
-[My portfolio](https://h4rz.github.io/) covers my mobile engineering work, tools for AI agents, open-source contributions and [browser games](https://h4rz-games.github.io/).
+[My portfolio](https://h4rz.dev/) covers my mobile engineering work, tools for AI agents, open-source contributions and [browser games](https://games.h4rz.dev/).
 
 ## Preview locally
 
